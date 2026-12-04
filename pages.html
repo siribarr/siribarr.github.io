@@ -4,8 +4,16 @@
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Sophie Iribarren</title>
-<script>if (!location.hash) location.replace("index.html" + location.search);</script>
-<meta content="Handmade computers and other work by Sophie Iribarren, alongside publications, continuing education, and a modest collection of awards." name="description"/>
+<script>
+function returnFromDormantPage() {
+  if (!location.hash || location.hash === '#continuing-education') {
+    location.replace('index.html' + location.search);
+  }
+}
+returnFromDormantPage();
+window.addEventListener('hashchange', returnFromDormantPage);
+</script>
+<meta content="Handmade computers and other work by Sophie Iribarren, alongside publications and a modest collection of awards." name="description"/>
 <link href="home.css" rel="stylesheet"/>
 <link href="edition.css" rel="stylesheet"/><link rel="stylesheet" href="interiors.css?v=awards-compact"/><link href="ears-lights.css" rel="stylesheet"/><link href="portfolio-nav.css" rel="stylesheet"/></head>
 <body class="material-pages object-page">
@@ -17,7 +25,6 @@
 <a href="#awards">Awards</a>
 <a href="#product-development">Product development</a>
 <a href="#permanent-collection">Permanent collection</a>
-<a href="#continuing-education">Continuing education</a>
 <a href="#references">References</a>
 <a href="https://app.thestorygraph.com/profile/sophiesf">What I’m reading</a></nav>
 </header>
@@ -101,7 +108,6 @@
 
   </div>
 </section>
-<section aria-labelledby="education-title" class="education section" id="continuing-education"><h2 id="education-title">Continuing <em>education</em></h2><dl class="courses"><div><dt>Star Wars Mixology</dt><dd>Carthay Circle<span>May the Fourth</span></dd></div><div><dt>Adult Drama Club</dt><dd>New Conservatory Theatre Center</dd></div><div><dt>Papermaking</dt><dd>Kamitowa, Kyoto</dd></div><div><dt>Wagashi-making</dt><dd>Kanazawa</dd></div><div><dt>Interpretive dance</dt><dd>Ed’s retirement party, by invitation</dd></div></dl></section>
 <section aria-labelledby="publications-title" class="publications section" id="publications">
 <div class="journal-heading"><h2 id="publications-title">Publications</h2><h3>Traveler’s journal</h3></div>
 <div class="notebook-reader"><button aria-label="Turn the journal page" class="artifact-button" id="notebook-page" type="button"><span id="notebook-image"></span></button><p aria-live="polite" class="visually-hidden" id="notebook-caption"></p><p hidden="" id="notebook-error" role="alert">This photograph couldn’t load. Please try the page again.</p><div class="notebook-controls"><button aria-label="Previous notebook spread" class="text-link" id="notebook-prev" type="button">← Previous</button><button class="text-link" id="notebook-enlarge" type="button">Look closer</button><button aria-label="Next notebook spread" class="text-link" id="notebook-next" type="button">Next →</button></div></div>
