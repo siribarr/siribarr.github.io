@@ -17,7 +17,9 @@
 </style>
 <link rel="stylesheet" href="visit/native/guide.css">
 <link rel="stylesheet" href="halyx-edition.css">
-<link rel="stylesheet" href="interiors.css"/><link href="portfolio-nav.css" rel="stylesheet"/></head>
+<link rel="stylesheet" href="interiors.css"/><link href="portfolio-nav.css" rel="stylesheet"/><link rel="stylesheet" href="visit/modal.css">
+<script src="visit/modal.js" defer></script>
+</head>
 <body class="object-page deck-page">
 <div class="shell site-frame">
 <header class="object-nav portfolio-header"><div class="site-identity"><a href="index.html" class="signature">Sophie Iribarren</a><span class="site-title">Recreational Technologist</span><span class="site-location">San Francisco</span></div><nav aria-label="About and contact" class="personal-nav"><a href="pages.html#about">About me</a><a href="pages.html#contact">Contact</a></nav>
@@ -92,5 +94,14 @@ for (const button of document.querySelectorAll('[data-rum-screen]')) {
   });
 }
 </script>
+<dialog class="visit-dialog" aria-labelledby="visit-title">
+  <header class="visit-dialog-header">
+    <h2 id="visit-title">A short visit to Halyx</h2>
+    <button class="visit-zoom" type="button" aria-pressed="false">Enlarge</button>
+    <button class="visit-close" type="button" aria-label="Close visit" autofocus><span aria-hidden="true">×</span></button>
+  </header>
+  <div class="visit-display"><div class="visit-canvas"></div></div>
+  <button class="visit-restart" type="button" hidden>Start a fresh visit</button>
+</dialog>
 <script src="instrument-browser.js"></script>
 </body></html>

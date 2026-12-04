@@ -1,0 +1,45 @@
+html.visit-open { overflow: hidden; }
+.visit-dialog {
+  width: min(calc(100% - 24px), 824px, calc((100dvh - 132px) * 5 / 3 + 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0 11px 11px;
+  border: 1px solid #958269;
+  color: var(--ink);
+  background: var(--paper) url('../assets/material-study/paper.svg') center / cover;
+  box-shadow: 0 16px 65px #241a1655;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.visit-dialog::backdrop { background: #241c174d; }
+.visit-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; }
+.visit-dialog-header h2 { flex: 1; margin: 0; font: italic 22px/1.2 Linden, Georgia, serif; }
+.visit-zoom { min-height: 44px; border: 0; padding: 0 6px; color: inherit; background: transparent; font: 17px/1.2 Linden, Georgia, serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.visit-close {
+  flex: 0 0 44px;
+  height: 44px;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font: 32px/1 Georgia, serif;
+  cursor: pointer;
+}
+.visit-close:hover { background: #49361d10; }
+.visit-dialog button:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.visit-display { width: 100%; overflow: hidden; }
+.visit-canvas { width: 100%; aspect-ratio: 5 / 3; position: relative; overflow: hidden; }
+.visit-enlarged .visit-display { max-height: calc(100dvh - 140px); overflow: auto; overscroll-behavior: contain; }
+.visit-enlarged .visit-canvas { width: 800px; }
+.visit-display iframe { position: absolute; inset: 0; display: block; width: 800px; height: 480px; border: 0; transform-origin: top left; }
+.visit-restart { margin-top: 10px; min-height: 44px; padding: 5px 12px; border: 1px solid #958269; background: #f5e7c9; color: inherit; font: 20px/1.3 Linden, Georgia, serif; cursor: pointer; }
+@media (max-width: 600px) {
+  .visit-dialog { padding: 0 5px 5px; width: calc(100% - 16px); }
+  .visit-dialog-header { padding-left: 6px; }
+  .visit-dialog-header h2 { font-size: 20px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .visit-dialog { width: min(calc(100% - 24px), calc((100dvh - 116px) * 5 / 3 + 24px)); max-height: calc(100dvh - 16px); }
+  .visit-dialog-header { min-height: 44px; }
+}
